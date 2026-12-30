@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+**/TestResults/
+**/*.user
+**/.vs/
+**/.vscode/
+tests/
+database/
+artifacts/
+.env
+.env.*
+**/secrets.json
