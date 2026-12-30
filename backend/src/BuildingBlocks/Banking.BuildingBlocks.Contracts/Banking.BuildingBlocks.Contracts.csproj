@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Primitives for cross-module contracts. Referenced by every *.Contracts project.
+    Must not reference any other project or third-party package, so that contracts stay stable and cheap to consume.
+  -->
+</Project>

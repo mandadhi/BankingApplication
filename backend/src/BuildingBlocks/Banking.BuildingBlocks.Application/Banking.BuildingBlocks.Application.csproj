@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Application-layer primitives: CQRS markers, pipeline behaviours, security and audit abstractions. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Banking.BuildingBlocks.Domain\Banking.BuildingBlocks.Domain.csproj" />
+    <ProjectReference Include="..\Banking.BuildingBlocks.Contracts\Banking.BuildingBlocks.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="MediatR" />
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
+  </ItemGroup>
+</Project>

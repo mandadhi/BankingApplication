@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Provider-agnostic EF Core primitives reused by module persistence: outbox, module DbContext base, conventions. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Banking.BuildingBlocks.Application\Banking.BuildingBlocks.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+  </ItemGroup>
+</Project>
