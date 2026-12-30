@@ -9,3 +9,8 @@ paths = [
   '''(^|/)package-lock\.json$''',
   '''(^|/)Migrations/.*\.Designer\.cs$''',
 ]
+regexes = [
+  # Published placeholders: base64 of "development-only-not-a-secret-32", and a password in a test.
+  '''^ZGV2ZWxvcG1lbnQtb25seS1ub3QtYS1zZWNyZXQtMzI=$''',
+  '''^Late-Comer-2026$''',
+]

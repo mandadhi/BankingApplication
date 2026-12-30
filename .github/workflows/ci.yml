@@ -1,0 +1,123 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+
+jobs:
+  backend:
+    name: Backend build and test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      # Integration and end-to-end tests must run in CI: Testcontainers starts SQL Server 2022 on the runner's Docker.
+      BANKING_TEST_REQUIRE_DATABASE: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: backend/global.json
+      - name: Restore (NuGetAudit fails on known vulnerabilities)
+        run: dotnet restore BankingPlatform.sln
+      - name: Build (warnings are errors)
+        run: dotnet build BankingPlatform.sln --no-restore --configuration Release
+      - name: Test with coverage
+        run: >
+          dotnet test --solution BankingPlatform.sln --no-build --configuration Release
+          --results-directory ${{ github.workspace }}/TestResults
+          --report-xunit-trx --coverage --coverage-output-format cobertura
+      - name: Vulnerable package report
+        if: always()
+        run: dotnet list BankingPlatform.sln package --vulnerable --include-transitive
+      - name: Check EF model and migrations are in sync
+        run: |
+          dotnet tool restore
+          for ctx in \
+            "src/Modules/AccountManagement/Banking.Modules.AccountManagement.Infrastructure AccountManagementDbContext" \
+            "src/Modules/CustomerManagement/Banking.Modules.CustomerManagement.Infrastructure CustomerManagementDbContext" \
+            "src/Platform/Banking.Platform.Identity IdentityAccessDbContext" \
+            "src/Platform/Banking.Platform.Audit AuditDbContext"; do
+            set -- $ctx
+            dotnet ef migrations has-pending-model-changes --no-build --configuration Release -p "$1" -s "$1" -c "$2"
+          done
+      - name: Generate idempotent migration scripts
+        run: |
+          mkdir -p artifacts/sql
+          dotnet ef migrations script --idempotent --no-build --configuration Release -p src/Platform/Banking.Platform.Identity -s src/Platform/Banking.Platform.Identity -c IdentityAccessDbContext -o artifacts/sql/00-identity-migrations.sql
+          dotnet ef migrations script --idempotent --no-build --configuration Release -p src/Platform/Banking.Platform.Audit -s src/Platform/Banking.Platform.Audit -c AuditDbContext -o artifacts/sql/00-audit-migrations.sql
+          dotnet ef migrations script --idempotent --no-build --configuration Release -p src/Modules/AccountManagement/Banking.Modules.AccountManagement.Infrastructure -s src/Modules/AccountManagement/Banking.Modules.AccountManagement.Infrastructure -c AccountManagementDbContext -o artifacts/sql/01-account-migrations.sql
+          dotnet ef migrations script --idempotent --no-build --configuration Release -p src/Modules/CustomerManagement/Banking.Modules.CustomerManagement.Infrastructure -s src/Modules/CustomerManagement/Banking.Modules.CustomerManagement.Infrastructure -c CustomerManagementDbContext -o artifacts/sql/01-customer-migrations.sql
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-test-results
+          path: TestResults/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: migration-scripts
+          path: backend/artifacts/sql/
+
+  frontend:
+    name: Frontend build and test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: frontend/.nvmrc
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run test:ci
+      - run: npm run build
+      - name: Dependency audit (high and critical fail the build)
+        run: npm audit --audit-level=high
+
+  secret-scan:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # The gitleaks CLI image (MIT). gitleaks-action requires a paid licence for organisation repositories.
+      - name: gitleaks
+        run: >
+          docker run --rm -v "${{ github.workspace }}:/repo" ghcr.io/gitleaks/gitleaks:v8.21.2
+          git /repo --config /repo/.gitleaks.toml --redact --verbose --exit-code 1
+
+  containers:
+    name: Container images build
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build API image
+        run: docker build -f backend/src/Host/BankingPlatform.Api/Dockerfile -t banking-platform-api:ci backend
+      - name: Build UI image
+        run: docker build -t banking-platform-ui:ci frontend
+      - name: Validate compose file
+        env:
+          MSSQL_SA_PASSWORD: placeholder-not-used
+          API_USER_SECRETS_DIR: /tmp
+        run: docker compose config --quiet

@@ -1,0 +1,41 @@
+name: sonar
+
+# SonarQube / SonarCloud analysis. Disabled until a server is provisioned:
+# set repository variable SONAR_ENABLED=true, variables SONAR_HOST_URL and SONAR_PROJECT_KEY, and secret SONAR_TOKEN.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    if: ${{ vars.SONAR_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    env:
+      BANKING_TEST_REQUIRE_DATABASE: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: backend/global.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Analyze
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        working-directory: backend
+        run: |
+          dotnet tool install --global dotnet-sonarscanner
+          dotnet sonarscanner begin /k:"${{ vars.SONAR_PROJECT_KEY }}" /d:sonar.host.url="${{ vars.SONAR_HOST_URL }}" /d:sonar.token="$SONAR_TOKEN" \
+            /d:sonar.cs.vscoveragexml.reportsPaths="**/TestResults/**/*.xml" \
+            /d:sonar.exclusions="**/Migrations/**,**/node_modules/**"
+          dotnet build BankingPlatform.sln --configuration Release
+          dotnet test --solution BankingPlatform.sln --no-build --configuration Release --coverage --coverage-output-format xml
+          dotnet sonarscanner end /d:sonar.token="$SONAR_TOKEN"

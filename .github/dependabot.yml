@@ -1,0 +1,36 @@
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /backend
+    schedule: { interval: weekly }
+    open-pull-requests-limit: 10
+    groups:
+      microsoft:
+        patterns: ["Microsoft.*", "System.*"]
+      opentelemetry:
+        patterns: ["OpenTelemetry*"]
+      testing:
+        patterns: ["xunit*", "Shouldly", "NSubstitute*", "Testcontainers*", "NetArchTest*"]
+    ignore:
+      # MediatR 13+ is commercially licensed (ADR-0003). Major upgrades need a licensing decision.
+      - dependency-name: MediatR
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule: { interval: weekly }
+    groups:
+      react:
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom", "react-router"]
+      tooling:
+        patterns: ["vite", "@vitejs/*", "vitest", "eslint*", "@eslint/*", "typescript-eslint", "typescript", "prettier"]
+      testing:
+        patterns: ["@testing-library/*", "jsdom"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+
+  - package-ecosystem: docker
+    directories: ["/backend/src/Host/BankingPlatform.Api", "/frontend"]
+    schedule: { interval: weekly }
