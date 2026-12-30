@@ -1,0 +1,139 @@
+.scroll {
+  overflow-x: auto;
+  padding-block: var(--space-2) var(--space-3);
+}
+
+.root,
+.reports {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Centred when it fits, scrollable from its start when it does not. */
+.root {
+  inline-size: max-content;
+  min-inline-size: 100%;
+  gap: var(--space-5);
+}
+
+.branch {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Down from the manager to the line that joins the reports. */
+.reports {
+  position: relative;
+  padding-block-start: 1.25rem;
+}
+
+.reports::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  block-size: 1.25rem;
+  border-inline-start: 2px solid var(--color-border);
+}
+
+.reports > .branch {
+  padding: 1.25rem var(--space-2) 0;
+}
+
+.reports > .branch::before,
+.reports > .branch::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inline-size: 50%;
+  block-size: 1.25rem;
+  border-block-start: 2px solid var(--color-border);
+}
+
+.reports > .branch::before {
+  inset-inline-end: 50%;
+}
+
+.reports > .branch::after {
+  inset-inline-start: 50%;
+  border-inline-start: 2px solid var(--color-border);
+}
+
+.reports > .branch:first-child::before,
+.reports > .branch:last-child::after {
+  border-block-start-color: transparent;
+}
+
+/* A stacked team: a rail down the left with a tick to each person. */
+.team {
+  display: grid;
+  gap: var(--space-2);
+  inline-size: 11rem;
+  margin: 0;
+  padding: var(--space-3) 0 0 1.25rem;
+  list-style: none;
+}
+
+.team > .branch {
+  align-items: stretch;
+}
+
+.team > .branch::before {
+  content: '';
+  position: absolute;
+  inset-block: calc(-1 * var(--space-3)) 50%;
+  inset-inline-start: -0.75rem;
+  inline-size: 0.75rem;
+  border-inline-start: 2px solid var(--color-border);
+  border-block-end: 2px solid var(--color-border);
+}
+
+.team > .branch:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-block: 50% 0;
+  inset-inline-start: -0.75rem;
+  border-inline-start: 2px solid var(--color-border);
+}
+
+.team .person {
+  inline-size: auto;
+}
+
+.person {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  inline-size: 11rem;
+  padding: var(--space-3);
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-block-start: 3px solid var(--color-accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.manager {
+  background: var(--color-primary-soft);
+  border-block-start-color: var(--color-primary);
+}
+
+.inactive {
+  opacity: 0.6;
+}
+
+.name {
+  font-weight: 650;
+}
+
+.working {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #0b5d42;
+}

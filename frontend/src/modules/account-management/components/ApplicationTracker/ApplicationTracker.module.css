@@ -1,0 +1,72 @@
+.tracker {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.step {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.step + .step::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0.85rem;
+  inset-inline-end: 50%;
+  inline-size: 100%;
+  block-size: 2px;
+  background: var(--color-border);
+  z-index: 0;
+}
+
+.step.done::before,
+.step.current::before,
+.step.declined::before {
+  background: var(--color-success);
+}
+
+.dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border-radius: 50%;
+  border: 2px solid var(--color-border);
+  background: var(--color-surface);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.done .dot {
+  background: var(--color-success);
+  border-color: var(--color-success);
+}
+
+.current .dot {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px var(--color-primary-soft);
+}
+
+.declined .dot {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+.label {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.detail {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}

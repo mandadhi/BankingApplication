@@ -1,0 +1,46 @@
+.card {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #0e2b2b 0%, #14605a 55%, #8fcfbf 160%);
+  color: #fff;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  min-block-size: 10rem;
+  transition: transform 0.15s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.type {
+  font-weight: 600;
+  opacity: 0.95;
+}
+
+.number {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.balance {
+  margin-block-start: auto;
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.caption {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

@@ -1,0 +1,36 @@
+.quote {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--color-primary-soft);
+}
+
+.quote[data-stale] {
+  opacity: 0.6;
+}
+
+.amounts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: 0;
+}
+
+.amounts dt {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.amounts dd {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.rate {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}

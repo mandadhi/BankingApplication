@@ -1,0 +1,15 @@
+.current {
+  border-color: #bfe6d6;
+}
+
+.complete {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--space-2);
+}
+
+@media (max-width: 720px) {
+  .complete {
+    grid-template-columns: 1fr;
+  }
+}

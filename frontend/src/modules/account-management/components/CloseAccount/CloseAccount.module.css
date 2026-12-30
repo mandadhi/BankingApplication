@@ -1,0 +1,24 @@
+.more {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.more summary {
+  cursor: pointer;
+  inline-size: fit-content;
+}
+
+.account {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--color-surface-muted);
+}
+
+.notice {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--color-warning-soft);
+  color: #7a4500;
+}
