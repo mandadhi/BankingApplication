@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The ONLY Operations assembly other modules may reference: integration events and synchronous module API. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\Banking.BuildingBlocks.Contracts\Banking.BuildingBlocks.Contracts.csproj" />
+  </ItemGroup>
+</Project>

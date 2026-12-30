@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Operations use cases (MediatR commands/queries), ports and DTOs. No EF Core or ASP.NET Core. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Banking.Modules.Operations.Domain\Banking.Modules.Operations.Domain.csproj" />
+    <ProjectReference Include="..\Banking.Modules.Operations.Contracts\Banking.Modules.Operations.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Banking.BuildingBlocks.Application\Banking.BuildingBlocks.Application.csproj" />
+    <ProjectReference Include="..\..\AccountManagement\Banking.Modules.AccountManagement.Contracts\Banking.Modules.AccountManagement.Contracts.csproj" />
+    <ProjectReference Include="..\..\CustomerManagement\Banking.Modules.CustomerManagement.Contracts\Banking.Modules.CustomerManagement.Contracts.csproj" />
+    <ProjectReference Include="..\..\FundTransfer\Banking.Modules.FundTransfer.Contracts\Banking.Modules.FundTransfer.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+  </ItemGroup>
+</Project>
