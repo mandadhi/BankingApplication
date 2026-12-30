@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- TransactionManagement persistence, migrations, read side, background workers and adapters. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Banking.Modules.TransactionManagement.Application\Banking.Modules.TransactionManagement.Application.csproj" />
+    <ProjectReference Include="..\..\..\Platform\Banking.Platform.Persistence\Banking.Platform.Persistence.csproj" />
+    <ProjectReference Include="..\..\..\Platform\Banking.Platform.Messaging\Banking.Platform.Messaging.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="TransactionManagement.Integration.Tests" />
+  </ItemGroup>
+</Project>
