@@ -1,0 +1,925 @@
+/* Public landing page. Colour field from the brand palette; display type Bricolage Grotesque, text Figtree. */
+.page {
+  --side: clamp(1.25rem, 4vw, 6rem);
+  --gap: clamp(1rem, 1.8vw, 2.25rem);
+  --ink: var(--brand-ink);
+  --paper: #fbfaf6;
+  font-family: var(--font-public);
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.page :focus-visible {
+  outline: 3px solid var(--brand-teal);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  inset-inline-start: var(--space-4);
+  inset-block-start: -4rem;
+  z-index: 10;
+  padding: var(--space-2) var(--space-4);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 4px;
+}
+
+.skip:focus {
+  inset-block-start: var(--space-4);
+}
+
+/* ---------- Opening ---------- */
+.opening {
+  box-sizing: border-box;
+  display: grid;
+  isolation: isolate;
+  min-block-size: 100svh;
+  padding: var(--side);
+  padding-block: clamp(1.25rem, 2.6vw, 2.5rem) var(--side);
+  gap: clamp(0.85rem, 1.65vw, 2rem);
+  grid-template-columns: 4fr 1fr 2fr;
+  grid-template-rows: auto auto auto 1fr auto;
+  grid-template-areas:
+    'menu menu menu'
+    'title title .'
+    'context . .'
+    '. . slip'
+    '. . action';
+  color: #fff;
+  background: var(--brand-ink) url('../../assets/hero-wide.webp') center / cover no-repeat;
+}
+
+.opening > * {
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.menu {
+  grid-area: menu;
+  display: grid;
+  grid-template-columns: 1fr auto auto auto 1fr;
+  align-items: center;
+  gap: 0.55rem clamp(1rem, 2.6vw, 2.75rem);
+  font-size: clamp(1rem, 0.8rem + 0.36vw, 1.2rem);
+  font-weight: 480;
+  margin-block-end: clamp(2rem, 7vh, 5rem);
+}
+
+.menu a {
+  color: inherit;
+  text-decoration: none;
+  padding-block: 0.4rem;
+  text-underline-offset: 0.3em;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+.menu a:first-child {
+  justify-self: end;
+}
+
+.menu a:last-child {
+  justify-self: start;
+}
+
+.home {
+  font-family: var(--font-display);
+  font-weight: 740;
+  letter-spacing: -0.025em;
+  font-size: clamp(1.375rem, 1rem + 1vw, 2.25rem);
+  line-height: 1.02;
+  padding-inline: clamp(0.5rem, 2vw, 2rem);
+}
+
+.title {
+  grid-area: title;
+  font-family: var(--font-display);
+  font-weight: 740;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+  font-size: clamp(2.4rem, 6.4vw, 7.5rem);
+  text-wrap: balance;
+  max-inline-size: 15ch;
+}
+
+.context {
+  grid-area: context;
+  max-inline-size: 38ch;
+  font-size: clamp(1.125rem, 1.4vw, 1.6rem);
+  line-height: 1.4;
+  color: rgb(255 255 255 / 0.9);
+}
+
+/* The subject at the join: what a cross-currency transfer looks like. */
+.slip {
+  grid-area: slip;
+  justify-self: end;
+  align-self: center;
+  inline-size: min(100%, 21rem);
+  padding: 1.1rem 1.25rem;
+  border-radius: 6px;
+  background: rgb(251 250 246 / 0.96);
+  color: var(--ink);
+  box-shadow: 0 18px 50px rgb(5 25 25 / 0.28);
+}
+
+.slip dl {
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.slip dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.slip dt {
+  color: #4b5f5c;
+}
+
+.slip dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.slip figcaption {
+  margin-block-start: 0.75rem;
+  padding-block-start: 0.65rem;
+  border-block-start: 1px solid #d9dfdc;
+  font-size: 0.9rem;
+  color: #4b5f5c;
+}
+
+.slipLabel {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--brand-teal);
+}
+
+.action {
+  grid-area: action;
+  justify-self: end;
+  align-self: end;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 3.25rem;
+  padding: 0.85em 1.5em;
+  border-radius: 3px;
+  font-size: clamp(1.05rem, 1.15vw, 1.25rem);
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1.5px var(--paper);
+}
+
+.flow .button {
+  color: #fff;
+  background: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+.button:hover {
+  box-shadow:
+    inset 0 0 0 2px currentColor,
+    inset 0 0 0 4px var(--brand-mint);
+}
+
+.flow .button:hover {
+  background: var(--brand-teal);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition:
+      box-shadow 180ms ease-out,
+      background-color 180ms ease-out;
+  }
+}
+
+/* ---------- Flow ---------- */
+.flow {
+  /* Headings slide in from the edge; never let that widen the page. */
+  overflow-x: clip;
+}
+
+.flow > * {
+  box-sizing: border-box;
+  display: grid;
+  padding-inline: var(--side);
+  gap: var(--gap);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.flow > * > * {
+  min-inline-size: 0;
+  margin: 0;
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 740;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  font-size: clamp(1.9rem, 3.6vw, 4.25rem);
+  text-wrap: balance;
+}
+
+.subheading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  font-size: clamp(1.6rem, 2.4vw, 2.75rem);
+  text-wrap: balance;
+}
+
+.sample {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--brand-teal);
+}
+
+/* How it works: the title steps in from the right; the track spans the width. */
+.how {
+  margin-block-start: clamp(4rem, 9vw, 9rem);
+  grid-template-areas:
+    '. . heading heading heading heading'
+    'track track track track track .';
+  align-items: end;
+}
+
+.how .heading {
+  grid-area: heading;
+}
+
+.track {
+  grid-area: track;
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-block-start: var(--space-4) !important;
+}
+
+.track li {
+  position: relative;
+  padding-block-start: 1.75rem;
+  border-block-start: 2px solid #c9d6d2;
+}
+
+.track li[data-current] {
+  border-block-start-color: var(--brand-teal);
+}
+
+.dot {
+  position: absolute;
+  inset-block-start: -0.55rem;
+  inset-inline-start: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid #9db3ad;
+}
+
+.track li[data-current] .dot {
+  background: var(--brand-teal);
+  border-color: var(--brand-teal);
+}
+
+.track h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.3rem;
+  font-weight: 650;
+}
+
+.track p {
+  margin: 0;
+  max-inline-size: 32ch;
+  color: #3e524f;
+}
+
+/* The review detail, enlarged; caption shares its edge. */
+.detail {
+  margin-block-start: clamp(3rem, 6vw, 6rem);
+  grid-template-areas:
+    '. . work work work .'
+    '. . caption caption caption .';
+}
+
+.detailWork {
+  grid-area: work;
+  padding: clamp(1.25rem, 2.5vw, 2.25rem);
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid #dfe5e2;
+}
+
+.detailStatus {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.4vw, 2.4rem);
+  letter-spacing: -0.02em;
+}
+
+.pulse {
+  inline-size: 0.8rem;
+  block-size: 0.8rem;
+  border-radius: 50%;
+  background: #c98a1a;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pulse {
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.detailWork ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.detailWork li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding-block: 0.75rem;
+  border-block-start: 1px solid #e7ecea;
+}
+
+.detailWork li span:last-child {
+  color: #566a66;
+}
+
+.detailCaption {
+  grid-area: caption;
+  max-inline-size: 45ch;
+  color: #3e524f;
+}
+
+/* Calculator: full width, larger scale. */
+.calc {
+  margin-block-start: clamp(4rem, 9vw, 9rem);
+  padding-block: clamp(3rem, 6vw, 6rem);
+  background: #e9f1ee;
+  grid-template-areas:
+    '. . . heading heading heading'
+    'work work work work work work'
+    'note note note . . .'
+    'action action action . . .';
+  align-items: start;
+}
+
+.calc .heading {
+  grid-area: heading;
+}
+
+.calcWork {
+  grid-area: work;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas:
+    'from swap to'
+    'rate rate rate';
+  gap: var(--space-4) var(--gap);
+  align-items: end;
+  padding: clamp(1.25rem, 3vw, 3rem);
+  background: #fff;
+  border-radius: 6px;
+  border: 1px solid #d5e2de;
+}
+
+.calcSide {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.calcSide:first-child {
+  grid-area: from;
+}
+
+.calcSide:last-of-type {
+  grid-area: to;
+}
+
+.calcSide label,
+.calcLabel {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.money {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 6.5rem;
+  align-items: center;
+  border-block-end: 2px solid var(--ink);
+}
+
+.money input,
+.result {
+  inline-size: 100%;
+  min-block-size: 3.5rem;
+  border: 0;
+  border-radius: 0;
+  padding: 0.2rem 0;
+  background: transparent;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4.4vw, 4.25rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  /* Amounts never break inside their digits. */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.money select {
+  border: 0;
+  background: transparent;
+  font-size: 1.15rem;
+  font-weight: 600;
+  padding-inline: 0.4rem;
+}
+
+.swap {
+  grid-area: swap;
+  align-self: end;
+  margin-block-end: 0.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid #b9cbc6;
+  border-radius: 3px;
+  background: #fff;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.swap:hover {
+  border-color: var(--ink);
+}
+
+.calcRate {
+  grid-area: rate;
+  margin: 0;
+  color: #3e524f;
+  font-size: 1.05rem;
+}
+
+.calcNote {
+  grid-area: note;
+  max-inline-size: 48ch;
+  color: #3e524f;
+}
+
+.calcAction {
+  grid-area: action;
+}
+
+/* Two ways: two views side by side, captions near the seam. */
+.ways {
+  margin-block-start: clamp(4rem, 9vw, 9rem);
+  grid-template-areas:
+    'heading heading heading heading . .'
+    'sample sample sample sample sample sample'
+    'internal internal internal external external external';
+  align-items: start;
+}
+
+.ways .heading {
+  grid-area: heading;
+}
+
+.ways > .sample {
+  grid-area: sample;
+}
+
+.way {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.way:nth-of-type(1) {
+  grid-area: internal;
+}
+
+.way:nth-of-type(2) {
+  grid-area: external;
+}
+
+.way p {
+  margin: 0;
+  max-inline-size: 42ch;
+  color: #3e524f;
+}
+
+.way strong {
+  color: var(--ink);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 1rem 1.15rem;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid #dfe5e2;
+}
+
+.row strong {
+  display: block;
+}
+
+.rowAvatar {
+  display: grid;
+  place-items: center;
+  inline-size: 2.4rem;
+  block-size: 2.4rem;
+  border-radius: 50%;
+  background: var(--brand-ink);
+  color: #fff;
+  font-weight: 700;
+}
+
+.rowMeta {
+  display: block;
+  font-size: 0.9rem;
+  color: #566a66;
+}
+
+.rowStatus {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 3px;
+}
+
+.row[data-tone='done'] .rowStatus {
+  background: #dff1e8;
+  color: #0f6845;
+}
+
+.row[data-tone='moving'] .rowStatus {
+  background: #e2ecf8;
+  color: #1f4f96;
+}
+
+.row[data-tone='held'] .rowStatus {
+  background: #fbeed3;
+  color: #7a4c00;
+}
+
+/* Limit: one answer and a small example. */
+.limit {
+  margin-block-start: clamp(5rem, 11vw, 12rem);
+  grid-template-areas: 'answer answer answer . example example';
+  align-items: center;
+}
+
+.limit > div:first-child {
+  grid-area: answer;
+}
+
+.limit p {
+  max-inline-size: 46ch;
+  color: #3e524f;
+}
+
+.limitWork {
+  grid-area: example;
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* Accounts and staff: names close to facts in a reading column. */
+.accounts,
+.staff {
+  margin-block-start: clamp(4rem, 8vw, 8rem);
+  grid-template-areas:
+    '. heading heading heading heading .'
+    '. lead lead lead lead .'
+    '. records records records records .'
+    '. link link link link .';
+}
+
+.accounts .subheading,
+.staff .subheading {
+  grid-area: heading;
+}
+
+.staffLead {
+  grid-area: lead;
+  color: #3e524f;
+}
+
+.records {
+  grid-area: records;
+  display: grid;
+}
+
+.records > div {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) minmax(0, 2.2fr);
+  gap: var(--space-4);
+  padding-block: 1rem;
+  border-block-start: 1px solid #d6dfdc;
+}
+
+.records dt {
+  font-weight: 650;
+}
+
+.records dd {
+  margin: 0;
+  color: #3e524f;
+}
+
+.textLink {
+  grid-area: link;
+  justify-self: start;
+  font-weight: 600;
+  color: var(--brand-teal);
+  text-underline-offset: 0.25em;
+  padding-block: 0.5rem;
+}
+
+/* Questions. */
+.faq {
+  margin-block-start: clamp(4rem, 8vw, 8rem);
+  grid-template-areas:
+    '. heading heading heading heading .'
+    '. list list list list .';
+}
+
+.faq .subheading {
+  grid-area: heading;
+}
+
+.faqList {
+  grid-area: list;
+}
+
+.faqList details {
+  border-block-start: 1px solid #d6dfdc;
+}
+
+.faqList details:last-child {
+  border-block-end: 1px solid #d6dfdc;
+}
+
+.faqList summary {
+  cursor: pointer;
+  padding-block: 1.1rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+  list-style-position: outside;
+}
+
+.faqList p {
+  margin: 0 0 1.25rem;
+  max-inline-size: 60ch;
+  color: #3e524f;
+}
+
+/* Closing. */
+.closing {
+  margin-block: clamp(5rem, 11vw, 12rem) clamp(4rem, 8vw, 8rem);
+  grid-template-areas:
+    '. heading heading heading heading heading'
+    '. text text text . .'
+    '. actions actions actions . .';
+}
+
+.closing .heading {
+  grid-area: heading;
+  font-size: clamp(2.4rem, 5.6vw, 6.5rem);
+}
+
+.closing > p {
+  grid-area: text;
+  max-inline-size: 44ch;
+  color: #3e524f;
+  font-size: 1.15rem;
+}
+
+.closingActions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.closingActions .textLink {
+  grid-area: auto;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-6);
+  padding: var(--space-6) var(--side);
+  color: #d5e4e0;
+  background: var(--brand-ink);
+  font-size: 0.95rem;
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footerName {
+  font-family: var(--font-display);
+  font-weight: 740;
+  letter-spacing: -0.025em;
+  font-size: 1.35rem;
+  color: #fff;
+}
+
+.footer nav {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.footer a {
+  color: #fff;
+}
+
+/* Step headings in from one edge as they scroll into view (progressive, motion-safe). */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .how .heading,
+    .calc .heading {
+      animation: enter-from-right linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes enter-from-right {
+  from {
+    transform: translateX(3rem);
+  }
+}
+
+/* ---------- Phones and narrow tablets ---------- */
+@media (max-width: 900px) {
+  .opening {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto auto;
+    grid-template-areas:
+      'menu'
+      'title'
+      'context'
+      'action'
+      'slip';
+    min-block-size: auto;
+    padding-block-end: clamp(3rem, 12vw, 5rem);
+    /* Type stays on solid colour: the field's flat top holds the words, and a scrim guards the join. */
+    background:
+      linear-gradient(
+        to bottom,
+        rgb(14 43 43 / 0.92) 0,
+        rgb(14 43 43 / 0.75) 55%,
+        rgb(14 43 43 / 0) 80%
+      ),
+      url('../../assets/hero-phone.webp') center top / 100% auto no-repeat,
+      var(--brand-ink);
+  }
+
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-block-end: 1.5rem;
+  }
+
+  .menu a:not(.home, :last-child) {
+    display: none;
+  }
+
+  .home {
+    order: -1;
+    padding-inline: 0;
+    justify-self: start;
+  }
+
+  .menu a:last-child {
+    justify-self: end;
+  }
+
+  .title {
+    font-size: clamp(2.5rem, 11vw, 4.5rem);
+  }
+
+  .action {
+    justify-self: start;
+    margin-block: var(--space-3) var(--space-6);
+  }
+
+  .slip {
+    justify-self: start;
+  }
+
+  .flow > * {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .how {
+    grid-template-areas: 'heading' 'track';
+  }
+
+  .track {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detail {
+    grid-template-areas: 'work' 'caption';
+  }
+
+  .calc {
+    grid-template-areas: 'heading' 'work' 'note' 'action';
+  }
+
+  .calcWork {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'from' 'swap' 'to' 'rate';
+  }
+
+  .swap {
+    justify-self: start;
+    margin: 0;
+  }
+
+  .money input,
+  .result {
+    font-size: clamp(1.6rem, 9vw, 3.25rem);
+  }
+
+  .ways {
+    grid-template-areas: 'heading' 'sample' 'internal' 'external';
+  }
+
+  .limit {
+    grid-template-areas: 'answer' 'example';
+  }
+
+  .accounts,
+  .staff {
+    grid-template-areas: 'heading' 'lead' 'records' 'link';
+  }
+
+  .records > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+
+  .faq {
+    grid-template-areas: 'heading' 'list';
+  }
+
+  .closing {
+    grid-template-areas: 'heading' 'text' 'actions';
+  }
+}

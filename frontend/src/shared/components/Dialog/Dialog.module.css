@@ -1,0 +1,17 @@
+.dialog {
+  inline-size: min(30rem, calc(100vw - 2 * var(--space-4)));
+  padding: var(--space-5);
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  color: var(--color-text);
+}
+
+.dialog::backdrop {
+  background: rgb(14 43 43 / 0.55);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.25rem;
+}

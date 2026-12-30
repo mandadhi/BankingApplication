@@ -1,0 +1,239 @@
+/* Sign-in and sign-up forms. Inherits the public fonts from the auth layout. */
+.title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-weight: 740;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  font-size: clamp(2rem, 1.5rem + 1.6vw, 2.9rem);
+}
+
+.lead {
+  margin: 0 0 var(--space-5);
+  color: var(--color-text-muted);
+  font-size: 1.02rem;
+  max-inline-size: 42ch;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field label,
+.consent label {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.field input,
+.password input {
+  font-size: 1rem;
+  padding: 0.7rem 0.8rem;
+  min-block-size: 2.9rem;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.password {
+  position: relative;
+}
+
+.password input {
+  padding-inline-end: 4.5rem;
+}
+
+.reveal {
+  position: absolute;
+  inset-block: 0.35rem;
+  inset-inline-end: 0.35rem;
+  padding-inline: 0.75rem;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: transparent;
+  cursor: pointer;
+}
+
+.reveal:hover {
+  background: var(--color-primary-soft);
+}
+
+.rules {
+  list-style: none;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.1rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.rules li[data-met='true'] {
+  color: var(--color-success);
+}
+
+.consent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2);
+  align-items: start;
+}
+
+.consent input {
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  margin: 0.15rem 0 0;
+  accent-color: var(--color-primary);
+}
+
+.consent label {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.error {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: 8px;
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+  font-size: 0.95rem;
+}
+
+.fieldError {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: 0.875rem;
+}
+
+.submit {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-block-size: 3.1rem;
+  padding: 0.75rem 1.3rem;
+  border: 0;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--brand-ink);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.submit:hover:not(:disabled) {
+  background: var(--brand-teal);
+}
+
+.submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .submit {
+    transition: background-color 160ms ease-out;
+  }
+}
+
+.switch {
+  margin: var(--space-5) 0 0;
+  color: var(--color-text-muted);
+}
+
+.switch a {
+  font-weight: 600;
+}
+
+.disclosure {
+  margin-block-start: var(--space-5);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--color-border);
+  font-size: 0.92rem;
+}
+
+.disclosure summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.note {
+  margin: var(--space-2) 0 var(--space-3);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+
+.note code {
+  word-break: break-all;
+}
+
+.token {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.demoGroups {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.demoRole {
+  margin: 0 0 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.demoList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.demoButton {
+  inline-size: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.1rem var(--space-3);
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.demoButton:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.demoMeta {
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 480px) {
+  .pair {
+    grid-template-columns: 1fr;
+  }
+}
