@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Platform\Banking.Platform.Identity\Banking.Platform.Identity.csproj" />
+    <ProjectReference Include="..\..\src\Platform\Banking.Platform.Messaging\Banking.Platform.Messaging.csproj" />
+    <ProjectReference Include="..\..\src\Platform\Banking.Platform.Observability\Banking.Platform.Observability.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
+    <PackageReference Include="Shouldly" />
+    <PackageReference Include="NSubstitute" />
+  </ItemGroup>
+</Project>

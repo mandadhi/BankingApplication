@@ -1,0 +1,81 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{json,yml,yaml,xml,csproj,props,targets,ts,html,scss,css,md}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.cs]
+# Namespaces and usings
+csharp_style_namespace_declarations = file_scoped:warning
+dotnet_sort_system_directives_first = true
+csharp_using_directive_placement = outside_namespace:warning
+
+# var and expression preferences
+csharp_style_var_for_built_in_types = true:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+csharp_style_var_elsewhere = true:suggestion
+csharp_style_expression_bodied_methods = when_on_single_line:suggestion
+csharp_style_expression_bodied_properties = true:suggestion
+csharp_prefer_braces = true:warning
+csharp_style_prefer_primary_constructors = true:suggestion
+dotnet_style_readonly_field = true:warning
+dotnet_style_qualification_for_field = false:warning
+
+# Naming: private fields _camelCase
+dotnet_naming_rule.private_fields_underscore.symbols = private_fields
+dotnet_naming_rule.private_fields_underscore.style = underscore_camel
+dotnet_naming_rule.private_fields_underscore.severity = warning
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+dotnet_naming_symbols.private_fields.required_modifiers =
+dotnet_naming_style.underscore_camel.capitalization = camel_case
+dotnet_naming_style.underscore_camel.required_prefix = _
+
+# Constants PascalCase
+dotnet_naming_rule.constants_pascal.symbols = constants
+dotnet_naming_rule.constants_pascal.style = pascal
+dotnet_naming_rule.constants_pascal.severity = warning
+dotnet_naming_symbols.constants.applicable_kinds = field
+dotnet_naming_symbols.constants.required_modifiers = const
+dotnet_naming_style.pascal.capitalization = pascal_case
+
+# Interfaces start with I
+dotnet_naming_rule.interfaces_i.symbols = interfaces
+dotnet_naming_rule.interfaces_i.style = prefix_i
+dotnet_naming_rule.interfaces_i.severity = warning
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+dotnet_naming_style.prefix_i.required_prefix = I
+dotnet_naming_style.prefix_i.capitalization = pascal_case
+
+# Analyzer severities
+dotnet_diagnostic.IDE0005.severity = warning       # unnecessary usings
+dotnet_diagnostic.IDE0161.severity = warning       # file-scoped namespaces
+dotnet_diagnostic.CA2007.severity = none           # ConfigureAwait: ASP.NET Core has no sync context
+dotnet_diagnostic.CA1848.severity = suggestion     # LoggerMessage delegates: adopt on hot paths
+dotnet_diagnostic.CA1062.severity = none           # nullable reference types cover argument null checks
+dotnet_diagnostic.CA1716.severity = none           # 'Shared'/'Domain' namespace keywords are intentional
+dotnet_diagnostic.CA1724.severity = none           # type names that match namespaces (e.g. Accounts)
+dotnet_diagnostic.CA1711.severity = none           # 'EventHandler' style suffixes on integration handlers
+dotnet_diagnostic.CA1812.severity = none           # internal classes instantiated by DI
+dotnet_diagnostic.CA1515.severity = none           # public types in libraries are intentional module contracts
+dotnet_diagnostic.CA2227.severity = none           # EF Core / options settable collections
+dotnet_diagnostic.CA1819.severity = none           # byte[] row versions
+dotnet_diagnostic.CA1056.severity = none
+dotnet_diagnostic.CA1054.severity = none
+dotnet_diagnostic.CA1031.severity = suggestion     # catch-all only at process boundaries (background workers)
+
+[**/Migrations/*.cs]
+generated_code = true
+dotnet_diagnostic.IDE0005.severity = none
+dotnet_diagnostic.IDE0161.severity = none
+dotnet_diagnostic.CA1861.severity = none
