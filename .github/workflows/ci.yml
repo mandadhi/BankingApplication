@@ -62,12 +62,12 @@ jobs:
           dotnet ef migrations script --idempotent --no-build --configuration Release -p src/Platform/Banking.Platform.Audit -s src/Platform/Banking.Platform.Audit -c AuditDbContext -o artifacts/sql/00-audit-migrations.sql
           dotnet ef migrations script --idempotent --no-build --configuration Release -p src/Modules/AccountManagement/Banking.Modules.AccountManagement.Infrastructure -s src/Modules/AccountManagement/Banking.Modules.AccountManagement.Infrastructure -c AccountManagementDbContext -o artifacts/sql/01-account-migrations.sql
           dotnet ef migrations script --idempotent --no-build --configuration Release -p src/Modules/CustomerManagement/Banking.Modules.CustomerManagement.Infrastructure -s src/Modules/CustomerManagement/Banking.Modules.CustomerManagement.Infrastructure -c CustomerManagementDbContext -o artifacts/sql/01-customer-migrations.sql
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: backend-test-results
           path: TestResults/
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: migration-scripts
           path: backend/artifacts/sql/
