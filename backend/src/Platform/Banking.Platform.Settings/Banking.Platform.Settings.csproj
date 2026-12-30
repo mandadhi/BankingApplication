@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Administrator-controlled runtime settings (settings schema): definitions come from modules, values from here. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Banking.Platform.Persistence\Banking.Platform.Persistence.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

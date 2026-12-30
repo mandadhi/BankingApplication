@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Business audit trail stored in the append-only audit schema. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Banking.Platform.Persistence\Banking.Platform.Persistence.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+</Project>
