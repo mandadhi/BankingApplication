@@ -29,7 +29,7 @@ jobs:
       BANKING_TEST_REQUIRE_DATABASE: "true"
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         with:
           global-json-file: backend/global.json
       - name: Restore (NuGetAudit fails on known vulnerabilities)
