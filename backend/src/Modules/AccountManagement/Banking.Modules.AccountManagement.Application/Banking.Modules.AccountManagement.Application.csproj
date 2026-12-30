@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Account Management use cases (MediatR commands/queries), ports and DTOs. No EF Core or ASP.NET Core. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Banking.Modules.AccountManagement.Domain\Banking.Modules.AccountManagement.Domain.csproj" />
+    <ProjectReference Include="..\Banking.Modules.AccountManagement.Contracts\Banking.Modules.AccountManagement.Contracts.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\Banking.BuildingBlocks.Application\Banking.BuildingBlocks.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AccountManagement.Application.Tests" />
+    <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
+  </ItemGroup>
+</Project>

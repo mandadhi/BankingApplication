@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The ONLY Account Management assembly other modules may reference. Contains integration events and synchronous
+    query contracts. Depends on nothing but BuildingBlocks.Contracts. Changes must be backward compatible.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\Banking.BuildingBlocks.Contracts\Banking.BuildingBlocks.Contracts.csproj" />
+  </ItemGroup>
+</Project>
