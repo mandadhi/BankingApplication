@@ -1,0 +1,499 @@
+# Generated from the running API (GET /openapi/v1.json, Development environment). Do not edit by hand.
+# Regenerate: see docs/05-api/api-conventions.md#openapi
+openapi: 3.1.1
+info:
+  title: Banking Platform API
+  description: Modular banking platform. All endpoints require a bearer token unless stated otherwise.
+  version: '1.0'
+servers:
+- url: http://localhost:5080/
+paths:
+  /api/v1/me:
+    get:
+      tags:
+      - Identity
+      summary: ''
+      responses:
+        '200':
+          description: OK
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/CurrentUserResponse'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentUserResponse'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/CurrentUserResponse'
+  /api/v1/accounts:
+    get:
+      tags:
+      - Accounts
+      summary: ''
+      parameters:
+      - name: status
+        in: query
+        description: ''
+        schema:
+          $ref: '#/components/schemas/AccountStatus'
+      - name: branchCode
+        in: query
+        description: ''
+        schema:
+          type: string
+      - name: customerId
+        in: query
+        description: ''
+        schema:
+          type: string
+          format: uuid
+      - name: page
+        in: query
+        description: ''
+        schema:
+          pattern: ^-?(?:0|[1-9]\d*)$
+          type:
+          - integer
+          - string
+          format: int32
+          default: 1
+      - name: pageSize
+        in: query
+        description: ''
+        schema:
+          pattern: ^-?(?:0|[1-9]\d*)$
+          type:
+          - integer
+          - string
+          format: int32
+          default: 20
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PagedResultOfAccountSummaryDto'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationProblemDetails'
+    post:
+      tags:
+      - Accounts
+      summary: ''
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateAccountRequest'
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/CreateAccountRequest'
+        required: true
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateAccountResult'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationProblemDetails'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '422':
+          description: Unprocessable Entity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '503':
+          description: Service Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+  /api/v1/accounts/{accountId}:
+    get:
+      tags:
+      - Accounts
+      summary: ''
+      operationId: GetById
+      parameters:
+      - name: accountId
+        in: path
+        description: ''
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountDetailsDto'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+  /api/v1/accounts/{accountId}/balance:
+    get:
+      tags:
+      - Accounts
+      summary: ''
+      parameters:
+      - name: accountId
+        in: path
+        description: ''
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountBalanceDto'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+        '503':
+          description: Service Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProblemDetails'
+components:
+  schemas:
+    AccessScopeResponse:
+      required:
+      - isGlobal
+      - customerId
+      - branchCodes
+      type: object
+      properties:
+        isGlobal:
+          type: boolean
+        customerId:
+          type:
+          - 'null'
+          - string
+          format: uuid
+        branchCodes:
+          type: array
+          items:
+            type: string
+    AccountBalanceDto:
+      required:
+      - accountId
+      - ledgerBalance
+      - availableBalance
+      - currency
+      - asOfUtc
+      - source
+      type: object
+      properties:
+        accountId:
+          type: string
+          format: uuid
+        ledgerBalance:
+          pattern: ^-?(?:0|[1-9]\d*)(?:\.\d+)?$
+          type:
+          - number
+          - string
+          format: double
+        availableBalance:
+          pattern: ^-?(?:0|[1-9]\d*)(?:\.\d+)?$
+          type:
+          - number
+          - string
+          format: double
+        currency:
+          type: string
+        asOfUtc:
+          type: string
+          format: date-time
+        source:
+          type: string
+    AccountDetailsDto:
+      required:
+      - accountId
+      - accountNumber
+      - customerId
+      - accountTypeCode
+      - currency
+      - branchCode
+      - status
+      - requestedAtUtc
+      - activatedAtUtc
+      - closedAtUtc
+      - statusHistory
+      type: object
+      properties:
+        accountId:
+          type: string
+          format: uuid
+        accountNumber:
+          type: string
+        customerId:
+          type: string
+          format: uuid
+        accountTypeCode:
+          type: string
+        currency:
+          type: string
+        branchCode:
+          type: string
+        status:
+          type: string
+        requestedAtUtc:
+          type: string
+          format: date-time
+        activatedAtUtc:
+          type:
+          - 'null'
+          - string
+          format: date-time
+        closedAtUtc:
+          type:
+          - 'null'
+          - string
+          format: date-time
+        statusHistory:
+          type: array
+          items:
+            $ref: '#/components/schemas/AccountStatusHistoryDto'
+    AccountStatus:
+      type: integer
+    AccountStatusHistoryDto:
+      required:
+      - fromStatus
+      - toStatus
+      - reason
+      - changedBy
+      - changedAtUtc
+      type: object
+      properties:
+        fromStatus:
+          type:
+          - 'null'
+          - string
+        toStatus:
+          type: string
+        reason:
+          type:
+          - 'null'
+          - string
+        changedBy:
+          type: string
+        changedAtUtc:
+          type: string
+          format: date-time
+    AccountSummaryDto:
+      required:
+      - accountId
+      - maskedAccountNumber
+      - customerId
+      - accountTypeCode
+      - currency
+      - branchCode
+      - status
+      - requestedAtUtc
+      type: object
+      properties:
+        accountId:
+          type: string
+          format: uuid
+        maskedAccountNumber:
+          type: string
+        customerId:
+          type: string
+          format: uuid
+        accountTypeCode:
+          type: string
+        currency:
+          type: string
+        branchCode:
+          type: string
+        status:
+          type: string
+        requestedAtUtc:
+          type: string
+          format: date-time
+    CreateAccountRequest:
+      required:
+      - customerId
+      - accountTypeCode
+      - currency
+      - branchCode
+      type: object
+      properties:
+        customerId:
+          type: string
+          format: uuid
+        accountTypeCode:
+          type: string
+        currency:
+          type: string
+        branchCode:
+          type: string
+    CreateAccountResult:
+      required:
+      - accountId
+      - maskedAccountNumber
+      - status
+      type: object
+      properties:
+        accountId:
+          type: string
+          format: uuid
+        maskedAccountNumber:
+          type: string
+        status:
+          type: string
+    CurrentUserResponse:
+      required:
+      - subjectId
+      - roles
+      - permissions
+      - scope
+      type: object
+      properties:
+        subjectId:
+          type: string
+        roles:
+          type: array
+          items:
+            type: string
+        permissions:
+          type: array
+          items:
+            type: string
+        scope:
+          $ref: '#/components/schemas/AccessScopeResponse'
+    PagedResultOfAccountSummaryDto:
+      required:
+      - items
+      - page
+      - pageSize
+      - totalCount
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AccountSummaryDto'
+        page:
+          pattern: ^-?(?:0|[1-9]\d*)$
+          type:
+          - integer
+          - string
+          format: int32
+        pageSize:
+          pattern: ^-?(?:0|[1-9]\d*)$
+          type:
+          - integer
+          - string
+          format: int32
+        totalCount:
+          pattern: ^-?(?:0|[1-9]\d*)$
+          type:
+          - integer
+          - string
+          format: int32
+        totalPages:
+          pattern: ^-?(?:0|[1-9]\d*)$
+          type:
+          - integer
+          - string
+          format: int32
+    ProblemDetails:
+      type: object
+      properties:
+        type:
+          type:
+          - 'null'
+          - string
+        title:
+          type:
+          - 'null'
+          - string
+        status:
+          pattern: ^-?(?:0|[1-9]\d*)$
+          type:
+          - 'null'
+          - integer
+          - string
+          format: int32
+        detail:
+          type:
+          - 'null'
+          - string
+        instance:
+          type:
+          - 'null'
+          - string
+    ValidationProblemDetails:
+      type: object
+      properties:
+        type:
+          type:
+          - 'null'
+          - string
+        title:
+          type:
+          - 'null'
+          - string
+        status:
+          pattern: ^-?(?:0|[1-9]\d*)$
+          type:
+          - 'null'
+          - integer
+          - string
+          format: int32
+        detail:
+          type:
+          - 'null'
+          - string
+        instance:
+          type:
+          - 'null'
+          - string
+        errors:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+  securitySchemes:
+    Bearer:
+      type: http
+      description: 'Access token from the identity provider (Development: dotnet user-jwts).'
+      scheme: bearer
+      bearerFormat: JWT
+security:
+- Bearer: []
+tags:
+- name: Identity
+- name: Accounts
