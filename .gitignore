@@ -1,0 +1,60 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.rsuser
+TestResults/
+coverage/
+*.coverage
+*.trx
+artifacts/
+
+# Rider / VS Code
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Node / React (Vite)
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+
+# Environment and secrets: never commit real values
+.env
+.env.*
+!.env.example
+# Frontend build modes: public, non-secret values only (VITE_* is compiled into the bundle).
+!frontend/.env
+!frontend/.env.development
+!frontend/.env.production
+!frontend/.env.test
+appsettings.*.local.json
+*.pfx
+*.p12
+*.key
+*.pem
+secrets.json
+usersecrets/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Generated code graph: rebuild with `graphify update .`
+graphify-out/
+
+# Personal tool settings and local archives
+.claude/
+.taste-skill/
+_backup-*
+*.tar.gz
+*.zip
+*.bak

@@ -1,0 +1,11 @@
+# Generated output and design-tool artefacts: not source.
+**/bin/
+**/obj/
+**/dist/
+**/node_modules/
+TestResults/
+graphify-out/
+frontend/.taste-skill/
+frontend/package-lock.json
+**/Migrations/*.Designer.cs
+**/Migrations/*ModelSnapshot.cs
