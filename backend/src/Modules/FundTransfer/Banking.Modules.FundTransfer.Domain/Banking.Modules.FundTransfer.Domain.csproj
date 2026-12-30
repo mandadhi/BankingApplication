@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- FundTransfer domain model. No EF Core, ASP.NET Core, MediatR or SQL Server dependencies (architecture-tested). -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\Banking.BuildingBlocks.Domain\Banking.BuildingBlocks.Domain.csproj" />
+  </ItemGroup>
+</Project>
