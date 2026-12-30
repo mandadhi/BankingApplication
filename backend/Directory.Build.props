@@ -13,6 +13,8 @@
     <!-- XML docs are generated so IDE0005 runs on build; public members are not all required to be documented. -->
     <NoWarn>$(NoWarn);CS1591</NoWarn>
     <Deterministic>true</Deterministic>
+    <!-- The repository uses SHA-256 object ids, which early .NET 10 SDKs cannot read; without this they fail the build. -->
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
     <Company>Banking Platform</Company>
     <Product>Banking Platform</Product>
     <!-- NuGet audit: fail restore on known-vulnerable direct and transitive packages. -->
