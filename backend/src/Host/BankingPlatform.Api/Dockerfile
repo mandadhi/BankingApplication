@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Build context: backend/   docker build -f backend/src/Host/BankingPlatform.Api/Dockerfile backend
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /repo
 
 # Build configuration first, then sources. (Restore runs on every source change; acceptable for this size.)
